@@ -1,11 +1,12 @@
-package com.security.exception;
+package com.urlshortener.exception;
 
-import com.security.dto.ErrorResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import com.urlshortener.dto.ErrorResponse;
 
 import java.time.LocalDateTime;
 
@@ -17,23 +18,23 @@ public class GlobalExceptionHandler {
             ResourceNotFoundException ex) {
 
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                .body(ErrorResponse.builder()
-                        .message(ex.getMessage())
-                        .status(HttpStatus.NOT_FOUND.value())
-                        .timestamp(LocalDateTime.now())
-                        .build());
+        		.body(new ErrorResponse(
+        		        ex.getMessage(),
+        		        HttpStatus.NOT_FOUND.value(),
+        		        LocalDateTime.now()
+        		));
     }
 
     @ExceptionHandler(BadRequestException.class)
     public ResponseEntity<ErrorResponse> handleBadRequest(
             BadRequestException ex) {
 
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                .body(ErrorResponse.builder()
-                        .message(ex.getMessage())
-                        .status(HttpStatus.BAD_REQUEST.value())
-                        .timestamp(LocalDateTime.now())
-                        .build());
+    	return ResponseEntity.badRequest()
+        		.body(new ErrorResponse(
+        		        ex.getMessage(),
+        		        HttpStatus.BAD_REQUEST.value(),
+        		        LocalDateTime.now()
+        		));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
@@ -45,10 +46,10 @@ public class GlobalExceptionHandler {
                 .getDefaultMessage();
 
         return ResponseEntity.badRequest()
-                .body(ErrorResponse.builder()
-                        .message(message)
-                        .status(HttpStatus.BAD_REQUEST.value())
-                        .timestamp(LocalDateTime.now())
-                        .build());
+        		.body(new ErrorResponse(
+        		        message,
+        		        HttpStatus.BAD_REQUEST.value(),
+        		        LocalDateTime.now()
+        		));
     }
 }
