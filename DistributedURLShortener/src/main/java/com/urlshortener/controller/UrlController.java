@@ -7,6 +7,8 @@ import com.urlshortener.service.UrlService;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
@@ -15,7 +17,8 @@ import java.io.IOException;
 @RequiredArgsConstructor
 public class UrlController {
 
-    private final UrlService urlService;
+	@Autowired
+    private UrlService urlService;
 
     @PostMapping("/api/v1/urls")
     public CreateUrlResponse createShortUrl(
@@ -36,5 +39,10 @@ public class UrlController {
         Url url = urlService.getOriginalUrl(shortCode);
 
         response.sendRedirect(url.getOriginalUrl());
+    }
+    
+    @GetMapping("/api/v1/urls/{shortCode}")
+    public Url getUrlDetails(@PathVariable String shortCode) {
+        return urlService.getOriginalUrlDetails(shortCode);
     }
 }
