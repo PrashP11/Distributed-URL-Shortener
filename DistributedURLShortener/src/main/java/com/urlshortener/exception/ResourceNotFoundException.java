@@ -1,4 +1,4 @@
-package com.security.exception;
+package com.urlshortener.exception;
 
 public class ResourceNotFoundException extends RuntimeException {
 
