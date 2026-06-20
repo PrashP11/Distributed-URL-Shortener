@@ -21,6 +21,8 @@ public class Url {
     private LocalDateTime createdAt;
 
     private LocalDateTime expiresAt;
+    
+    private Long sequenceId;
 
     public Long getId() {
         return id;
@@ -64,5 +66,13 @@ public class Url {
 
     public void setExpiresAt(LocalDateTime expiresAt) {
         this.expiresAt = expiresAt;
+    }
+    
+    public Long getSequenceId() {
+        return sequenceId;
+    }
+
+    public void setSequenceId(Long sequenceId) {
+        this.sequenceId = sequenceId;
     }
 }
