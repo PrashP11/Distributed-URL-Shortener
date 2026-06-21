@@ -3,7 +3,10 @@ package com.urlshortener.dto;
 public class CreateUrlRequest {
 
     private String url;
+
     private String customAlias;
+
+    private Integer expiryDays;
 
     public String getUrl() {
         return url;
@@ -19,5 +22,13 @@ public class CreateUrlRequest {
 
     public void setCustomAlias(String customAlias) {
         this.customAlias = customAlias;
+    }
+
+    public Integer getExpiryDays() {
+        return expiryDays;
+    }
+
+    public void setExpiryDays(Integer expiryDays) {
+        this.expiryDays = expiryDays;
     }
 }
