@@ -1,78 +1,51 @@
 import { useState } from "react";
-import API from "../api/urlApi";
+import "./UrlForm.css";
 
 function UrlForm() {
 
-    const [url, setUrl] = useState("");
-    const [customAlias, setCustomAlias] = useState("");
-    const [expiryDays, setExpiryDays] = useState("");
+	const [url, setUrl] = useState("");
+	const [alias, setAlias] = useState("");
+	const [expiry, setExpiry] = useState("");
 
-    const [shortUrl, setShortUrl] = useState("");
+	return (
+		<div className="form">
+			<div className="inputGroup">
+				<label>Long URL</label>
 
-    const createUrl = async () => {
+				<input
+					type="text"
+					placeholder="https://example.com/very/long/url"
+					value={url}
+					onChange={(e) => setUrl(e.target.value)}
+				/>
+			</div>
 
-        try {
+			<div className="inputGroup">
+				<label>Custom Alias (Optional)</label>
+				<input
+					type="text"
+					placeholder="my-link"
+					value={alias}
+					onChange={(e) => setAlias(e.target.value)}
+				/>
 
-            const response = await API.post(
-                "/api/v1/urls",
-                {
-                    url,
-                    customAlias,
-                    expiryDays: expiryDays || null
-                }
-            );
+			</div>
+			
+			<div className="inputGroup">
+				<label>Expiry Days (Optional)</label>
+				<input
+					type="number"
+					placeholder="7"
+					value={expiry}
+					onChange={(e) => setExpiry(e.target.value)}
+				/>
+			</div>
 
-            setShortUrl(response.data.shortUrl);
-
-        } catch(error) {
-
-            alert(
-                error.response?.data?.message ||
-                "Something went wrong"
-            );
-        }
-    };
-
-    return (
-        <div>
-
-            <input
-                placeholder="Enter URL"
-                value={url}
-                onChange={(e) => setUrl(e.target.value)}
-            />
-
-            <br />
-
-            <input
-                placeholder="Custom Alias"
-                value={customAlias}
-                onChange={(e) => setCustomAlias(e.target.value)}
-            />
-
-            <br />
-
-            <input
-                placeholder="Expiry Days"
-                value={expiryDays}
-                onChange={(e) => setExpiryDays(e.target.value)}
-            />
-
-            <br />
-
-            <button onClick={createUrl}>
-                Generate
-            </button>
-
-            {shortUrl && (
-                <div>
-                    <h3>Generated URL</h3>
-                    <p>{shortUrl}</p>
-                </div>
-            )}
-
-        </div>
-    );
+			<button className="generateBtn">
+				🚀 Generate Short URL
+			</button>
+		</div>
+	);
 }
 
 export default UrlForm;
