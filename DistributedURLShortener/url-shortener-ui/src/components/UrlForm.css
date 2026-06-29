@@ -1,0 +1,81 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.inputGroup label {
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: white;
+}
+
+.inputGroup input {
+  padding: 15px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  outline: none;
+
+  font-size: 16px;
+
+  transition: 0.35s;
+
+  background: rgba(255, 255, 255, 0.25);
+
+  color: white;
+}
+
+.inputGroup input::placeholder {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.inputGroup input:focus {
+  background: white;
+
+  color: #222;
+
+  transform: scale(1.02);
+
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.generateBtn {
+  margin-top: 10px;
+
+  border: none;
+
+  border-radius: 15px;
+
+  padding: 18px;
+
+  font-size: 18px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  background: linear-gradient(90deg, #14b8a6, #3b82f6);
+
+  color: white;
+
+  transition: 0.3s;
+}
+
+.generateBtn:hover {
+  transform: translateY(-4px);
+
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.generateBtn:active {
+  transform: scale(0.98);
+}
