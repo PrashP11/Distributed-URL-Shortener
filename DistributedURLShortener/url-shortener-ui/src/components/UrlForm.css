@@ -1,81 +1,111 @@
 .form {
   display: flex;
+
   flex-direction: column;
-  gap: 22px;
+
+  gap: 24px;
 }
 
 .inputGroup {
   display: flex;
+
   flex-direction: column;
-  text-align: left;
 }
 
 .inputGroup label {
-  margin-bottom: 8px;
-  font-weight: bold;
   color: white;
+
+  margin-bottom: 10px;
+
+  font-weight: 600;
+
+  font-size: 15px;
+
+  letter-spacing: 0.5px;
 }
 
 .inputGroup input {
-  padding: 15px;
+  width: 100%;
 
-  border: none;
+  padding: 18px;
 
-  border-radius: 12px;
+  border-radius: 14px;
 
-  outline: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+
+  background: rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(10px);
+
+  color: white;
 
   font-size: 16px;
 
-  transition: 0.35s;
+  outline: none;
 
-  background: rgba(255, 255, 255, 0.25);
-
-  color: white;
+  transition: all 0.35s ease;
 }
 
 .inputGroup input::placeholder {
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.inputGroup input:hover {
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .inputGroup input:focus {
-  background: white;
+  border-color: #38bdf8;
 
-  color: #222;
+  background: rgba(255, 255, 255, 0.16);
 
-  transform: scale(1.02);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
 
-  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
 }
 
 .generateBtn {
   margin-top: 10px;
 
+  padding: 18px;
+
   border: none;
 
   border-radius: 15px;
-
-  padding: 18px;
 
   font-size: 18px;
 
   font-weight: bold;
 
-  cursor: pointer;
-
-  background: linear-gradient(90deg, #14b8a6, #3b82f6);
-
   color: white;
 
-  transition: 0.3s;
+  cursor: pointer;
+
+  background: linear-gradient(90deg, #2563eb, #7c3aed, #06b6d4);
+
+  background-size: 250%;
+
+  transition: 0.35s;
 }
 
 .generateBtn:hover {
+  background-position: right center;
+
   transform: translateY(-4px);
 
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 15px 35px rgba(37, 99, 235, 0.45);
 }
 
 .generateBtn:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
+}
+
+@media (max-width: 768px) {
+  .form {
+    gap: 18px;
+  }
+
+  .generateBtn {
+    font-size: 16px;
+  }
 }
