@@ -1,8 +1,11 @@
 * {
   margin: 0;
+
   padding: 0;
+
   box-sizing: border-box;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+
+  font-family: "Segoe UI", sans-serif;
 }
 
 body {
@@ -10,29 +13,33 @@ body {
 }
 
 .app {
-  width: 100vw;
   height: 100vh;
+
   display: flex;
+
   justify-content: center;
+
   align-items: center;
+
   position: relative;
+
   overflow: hidden;
-  background: #0f172a;
 }
 
-/* Animated Background */
+/* Animated Gradient */
 
 .background {
   position: absolute;
+
   inset: 0;
 
   background: linear-gradient(
     -45deg,
     #0f172a,
-    #1e3a8a,
-    #2563eb,
-    #0ea5e9,
-    #06b6d4
+    #1d4ed8,
+    #7c3aed,
+    #06b6d4,
+    #0ea5e9
   );
 
   background-size: 400% 400%;
@@ -40,7 +47,7 @@ body {
   animation: gradientMove 15s ease infinite;
 }
 
-/* Floating blobs */
+/* Purple Blob */
 
 .background::before {
   content: "";
@@ -59,12 +66,14 @@ body {
 
   left: -120px;
 
-  top: -120px;
+  top: -100px;
 
   opacity: 0.45;
 
-  animation: floatBlob1 8s ease-in-out infinite;
+  animation: blob1 9s ease-in-out infinite;
 }
+
+/* Blue Blob */
 
 .background::after {
   content: "";
@@ -87,43 +96,7 @@ body {
 
   opacity: 0.45;
 
-  animation: floatBlob2 10s ease-in-out infinite;
-}
-
-@keyframes gradientMove {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-@keyframes floatBlob1 {
-  0% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(60px);
-  }
-  100% {
-    transform: translateY(0);
-  }
-}
-
-@keyframes floatBlob2 {
-  0% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-60px);
-  }
-  100% {
-    transform: translateY(0);
-  }
+  animation: blob2 11s ease-in-out infinite;
 }
 
 .container {
@@ -131,45 +104,31 @@ body {
 
   padding: 55px;
 
-  border-radius: 28px;
+  border-radius: 25px;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(25px);
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+
+  box-shadow:
+    0 15px 50px rgba(0, 0, 0, 0.35),
+    0 0 40px rgba(59, 130, 246, 0.25);
+
+  color: white;
 
   position: relative;
 
   z-index: 5;
 
-  background: rgba(255, 255, 255, 0.08);
-
-  border: 1px solid rgba(255, 255, 255, 0.15);
-
-  backdrop-filter: blur(30px);
-
-  box-shadow:
-    0 15px 50px rgba(0, 0, 0, 0.4),
-    0 0 40px rgba(59, 130, 246, 0.25);
-
-  animation: cardAppear 0.8s ease;
-}
-
-@keyframes cardAppear {
-  from {
-    opacity: 0;
-
-    transform: translateY(40px);
-  }
-
-  to {
-    opacity: 1;
-
-    transform: translateY(0);
-  }
+  animation: fadeUp 0.8s ease;
 }
 
 h1 {
-  font-size: 46px;
-
-  color: white;
-
   text-align: center;
+
+  font-size: 42px;
 
   margin-bottom: 15px;
 }
@@ -179,9 +138,81 @@ h1 {
 
   color: #cbd5e1;
 
-  font-size: 18px;
-
-  margin-bottom: 45px;
+  margin-bottom: 40px;
 
   line-height: 1.6;
+
+  font-size: 18px;
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes blob1 {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(60px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes blob2 {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-60px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+
+    transform: translateY(50px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: 92%;
+
+    padding: 30px;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  .subtitle {
+    font-size: 15px;
+  }
 }
