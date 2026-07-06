@@ -1,0 +1,79 @@
+.navbar {
+  position: absolute;
+
+  top: 30px;
+
+  width: 92%;
+
+  max-width: 1300px;
+
+  padding: 18px 35px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  border-radius: 18px;
+
+  z-index: 20;
+}
+
+.logo {
+  font-size: 26px;
+
+  font-weight: bold;
+
+  color: white;
+}
+
+.navLinks {
+  display: flex;
+
+  list-style: none;
+
+  gap: 35px;
+}
+
+.navLinks li {
+  color: white;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.navLinks li:hover {
+  color: #38bdf8;
+}
+
+.loginBtn {
+  border: none;
+
+  padding: 12px 24px;
+
+  border-radius: 12px;
+
+  cursor: pointer;
+
+  font-weight: bold;
+
+  color: white;
+
+  background: linear-gradient(90deg, #2563eb, #7c3aed);
+
+  transition: 0.3s;
+}
+
+.loginBtn:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+}
