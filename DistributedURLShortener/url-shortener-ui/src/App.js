@@ -1,4 +1,6 @@
 import "./App.css";
+
+import Navbar from "./components/Navbar";
 import UrlForm from "./components/UrlForm";
 
 function App() {
@@ -6,13 +8,14 @@ function App() {
     <div className="app">
       <div className="background"></div>
 
+      <Navbar />
+
       <div className="container">
         <h1>🔗 Distributed URL Shortener</h1>
 
         <p className="subtitle">
-          Fast. Secure. Reliable.
-          <br />
-          Shorten, manage and share your URLs effortlessly.
+          Enterprise-grade URL shortening platform built with Spring Boot, React
+          and MySQL.
         </p>
 
         <UrlForm />
