@@ -1,7 +1,7 @@
-import "./App.css";
-
 import Navbar from "./components/Navbar";
 import UrlForm from "./components/UrlForm";
+import ResultCard from "./components/ResultCard";
+import "./App.css";
 
 function App() {
   return (
@@ -14,11 +14,12 @@ function App() {
         <h1>🔗 Distributed URL Shortener</h1>
 
         <p className="subtitle">
-          Enterprise-grade URL shortening platform built with Spring Boot, React
-          and MySQL.
+          Fast, Secure and Enterprise Ready URL Management
         </p>
 
         <UrlForm />
+
+        <ResultCard />
       </div>
     </div>
   );
