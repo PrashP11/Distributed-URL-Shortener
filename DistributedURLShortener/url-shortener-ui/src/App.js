@@ -1,6 +1,7 @@
 import Navbar from "./components/Navbar";
 import UrlForm from "./components/UrlForm";
 import ResultCard from "./components/ResultCard";
+import StatsCards from "./components/StatsCards";
 import "./App.css";
 
 function App() {
@@ -11,15 +12,15 @@ function App() {
       <Navbar />
 
       <div className="container">
-        <h1>🔗 Distributed URL Shortener</h1>
+        <h1>🔗 LinkForge</h1>
 
-        <p className="subtitle">
-          Fast, Secure and Enterprise Ready URL Management
-        </p>
+        <p className="subtitle">Enterprise URL Shortening Platform</p>
 
         <UrlForm />
 
         <ResultCard />
+
+        <StatsCards />
       </div>
     </div>
   );
