@@ -1,6 +1,8 @@
 package com.urlshortener.entity;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 import jakarta.persistence.*;
 
@@ -23,6 +25,11 @@ public class Url {
     private LocalDateTime expiresAt;
     
     private Long sequenceId;
+    
+    @OneToMany(mappedBy = "url",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true)
+    private List<ClickHistory> clickHistory = new ArrayList()<>();
 
     public Long getId() {
         return id;
