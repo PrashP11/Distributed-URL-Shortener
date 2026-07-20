@@ -10,5 +10,7 @@ public interface ClickHistoryRepository
         extends JpaRepository<ClickHistory, Long> {
 
     List<ClickHistory> findByUrl(Url url);
-
+    
+    List<ClickHistory> findAllByUrlOrderByClickedAtDesc(Url url);
+    
 }
