@@ -1,9 +1,13 @@
 package com.urlshortener.service;
 
+import com.urlshortener.dto.AnalyticsResponse;
+import com.urlshortener.dto.ClickHistoryDto;
 import com.urlshortener.dto.CreateUrlRequest;
+import com.urlshortener.entity.ClickHistory;
 import com.urlshortener.entity.Url;
 import com.urlshortener.exception.BadRequestException;
 import com.urlshortener.exception.ResourceNotFoundException;
+import com.urlshortener.repository.ClickHistoryRepository;
 import com.urlshortener.repository.UrlRepository;
 
 import jakarta.transaction.Transactional;
@@ -11,6 +15,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 public class UrlService {
@@ -82,5 +88,47 @@ public class UrlService {
         return urlRepository.findByShortCode(shortCode)
                 .orElseThrow(() ->
                         new ResourceNotFoundException("Short URL not found"));
+    }
+    
+    @Autowired
+    private ClickHistoryRepository clickHistoryRepository;
+
+    public AnalyticsResponse getAnalytics(String shortCode) {
+
+        Url url = urlRepository.findByShortCode(shortCode).orElseThrow(() -> new ResourceNotFoundException("URL not found"));
+
+        List<ClickHistory> history = clickHistoryRepository.findAllByUrlOrderByClickedAtDesc(url);
+
+        List<ClickHistoryDto> list = new ArrayList<>();
+
+        for (ClickHistory click : history) {
+
+            ClickHistoryDto dto = new ClickHistoryDto();
+
+            dto.setIpAddress(click.getIpAddress());
+
+            dto.setUserAgent(click.getUserAgent());
+
+            dto.setReferer(click.getReferer());
+
+            dto.setClickedAt(click.getClickedAt());
+
+            list.add(dto);
+
+        }
+
+        AnalyticsResponse response = new AnalyticsResponse();
+
+        response.setShortCode(url.getShortCode());
+
+        response.setOriginalUrl(url.getOriginalUrl());
+
+        response.setTotalClicks(url.getClickCount());
+
+        response.setCreatedAt(url.getCreatedAt());
+
+        response.setClickHistory(list);
+
+        return response;
     }
 }
