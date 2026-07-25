@@ -26,10 +26,8 @@ public class Url {
     
     private Long sequenceId;
     
-    @OneToMany(mappedBy = "url",
-            cascade = CascadeType.ALL,
-            orphanRemoval = true)
-    private List<ClickHistory> clickHistory = new ArrayList()<>();
+    @OneToMany(mappedBy = "url", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<ClickHistory> clickHistory = new ArrayList<>();
 
     public Long getId() {
         return id;
