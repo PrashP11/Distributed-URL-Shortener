@@ -29,6 +29,9 @@ public class UrlService {
 
     @Autowired
     private Base62Encoder base62Encoder;
+    
+    @Autowired
+    private RedisCacheService cacheService;
 
     public String createShortUrl(CreateUrlRequest request) {
 
@@ -73,21 +76,24 @@ public class UrlService {
 
     @Transactional
     public Url getOriginalUrl(String shortCode) {
+        String cachedUrl = cacheService.get(shortCode);
+        Url url;
 
-        Url url = urlRepository.findByShortCode(shortCode)
-                .orElseThrow(() ->
-                        new ResourceNotFoundException("Short URL not found"));
+        if (cachedUrl != null) {
+            url = urlRepository.findByShortCode(shortCode).orElseThrow(() -> new ResourceNotFoundException("Short URL not found"));
+
+        } else {
+            url = urlRepository.findByShortCode(shortCode).orElseThrow(() -> new ResourceNotFoundException("Short URL not found"));
+            cacheService.save(shortCode, url.getOriginalUrl());
+        }
+
+        if (url.getExpiresAt() != null &&
+            url.getExpiresAt().isBefore(LocalDateTime.now())) {
+            throw new BadRequestException("URL has expired.");
+        }
 
         url.setClickCount(url.getClickCount() + 1);
-
         return urlRepository.save(url);
-    }
-
-    public Url getOriginalUrlDetails(String shortCode) {
-
-        return urlRepository.findByShortCode(shortCode)
-                .orElseThrow(() ->
-                        new ResourceNotFoundException("Short URL not found"));
     }
     
     @Autowired
