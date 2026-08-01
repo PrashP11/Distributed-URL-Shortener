@@ -28,6 +28,10 @@ public class Url {
     
     @OneToMany(mappedBy = "url", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ClickHistory> clickHistory = new ArrayList<>();
+    
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private User user;
 
     public Long getId() {
         return id;
@@ -79,5 +83,13 @@ public class Url {
 
     public void setSequenceId(Long sequenceId) {
         this.sequenceId = sequenceId;
+    }
+    
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 }
