@@ -18,8 +18,13 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 @Service
 public class UrlService {
+	
+	private static final Logger logger = LoggerFactory.getLogger(UrlService.class);
 
     @Autowired
     private UrlRepository urlRepository;
@@ -34,6 +39,7 @@ public class UrlService {
     private RedisCacheService cacheService;
 
     public String createShortUrl(CreateUrlRequest request) {
+    	logger.info("Creating short URL for {}", request.getUrl());
 
         String shortCode;
         Long sequenceId = null;
@@ -57,6 +63,8 @@ public class UrlService {
                 shortCode = base62Encoder.encode(sequenceId);
             }
         }
+        
+        
 
         Url url = new Url();
 
@@ -70,12 +78,16 @@ public class UrlService {
         }
 
         urlRepository.save(url);
+        
+        logger.info("Short URL created successfully. Short Code: {}", shortCode);
 
         return shortCode;
     }
 
     @Transactional
     public Url getOriginalUrl(String shortCode) {
+    	logger.info("Inside getOriginalUrl function for shortcode {}", shortCode);
+
         String cachedUrl = cacheService.get(shortCode);
         Url url;
 
@@ -93,6 +105,8 @@ public class UrlService {
         }
 
         url.setClickCount(url.getClickCount() + 1);
+        
+    	logger.info("Returning from getOriginalUrl function with url {}", url);
         return urlRepository.save(url);
     }
     
@@ -100,6 +114,7 @@ public class UrlService {
     private ClickHistoryRepository clickHistoryRepository;
 
     public AnalyticsResponse getAnalytics(String shortCode) {
+    	logger.info("Inside getAnalytics function for shortcode {}", shortCode);
 
         Url url = urlRepository.findByShortCode(shortCode).orElseThrow(() -> new ResourceNotFoundException("URL not found"));
 
@@ -135,6 +150,8 @@ public class UrlService {
 
         response.setClickHistory(list);
 
+    	logger.info("Returning from getAnalytics function with response {}", response);
+    	
         return response;
     }
 }
