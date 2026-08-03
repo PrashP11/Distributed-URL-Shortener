@@ -9,6 +9,8 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -21,10 +23,12 @@ public class UrlController {
 
 	@Autowired
     private UrlService urlService;
+	
+	private static final Logger logger = LoggerFactory.getLogger(UrlService.class);
 
     @PostMapping("/api/v1/urls")
-    public CreateUrlResponse createShortUrl(
-            @Valid @RequestBody CreateUrlRequest request) {
+    public CreateUrlResponse createShortUrl(@Valid @RequestBody CreateUrlRequest request) {
+    	logger.info("Inside createShortUrl controller for request {}", request);
 
         String shortCode = urlService.createShortUrl(request);
 
@@ -34,9 +38,8 @@ public class UrlController {
     }
 
     @GetMapping("/{shortCode}")
-    public void redirect(
-            @PathVariable String shortCode,
-            HttpServletResponse response) throws IOException {
+    public void redirect(@PathVariable String shortCode, HttpServletResponse response) throws IOException {
+    	logger.info("Inside redirect controller for shortCode {}", shortCode);
 
         Url url = urlService.getOriginalUrl(shortCode);
 
@@ -45,16 +48,16 @@ public class UrlController {
     
     @GetMapping("/api/v1/urls/{shortCode}")
     public Url getUrlDetails(@PathVariable String shortCode) {
-        return urlService.getOriginalUrlDetails(shortCode);
+    	logger.info("Inside getUrlDetails controller for shortCode {}", shortCode);
+
+        return urlService.getOriginalUrl(shortCode);
     }
     
     @GetMapping("/{shortCode}/analytics")
-    public ResponseEntity<AnalyticsResponse> analytics(
-            @PathVariable String shortCode){
+    public ResponseEntity<AnalyticsResponse> analytics(@PathVariable String shortCode){
+    	logger.info("Inside analytics controller for shortCode {}", shortCode);
 
-        return ResponseEntity.ok(
-                urlService.getAnalytics(shortCode)
-        );
+        return ResponseEntity.ok(urlService.getAnalytics(shortCode));
 
     }
 }
