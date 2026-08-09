@@ -1,15 +1,29 @@
 import "./ResultCard.css";
 
-function ResultCard() {
-  const shortUrl = "http://localhost:8080/aB12X";
-  const clicks = 24;
-  const created = "23 Jun 2026";
-  const expires = "30 Jun 2026";
+function ResultCard({ shortUrl }) {
+  if (!shortUrl) {
+    return null;
+  }
 
-  const copyUrl = () => {
-    navigator.clipboard.writeText(shortUrl);
+  const clicks = 0;
 
-    alert("Copied to clipboard!");
+  const created = new Date().toLocaleDateString("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+
+  const copyUrl = async () => {
+    try {
+      await navigator.clipboard.writeText(shortUrl);
+      alert("Copied to clipboard!");
+    } catch (error) {
+      console.error("Failed to copy URL:", error);
+    }
+  };
+
+  const visitUrl = () => {
+    window.open(shortUrl, "_blank");
   };
 
   return (
@@ -29,27 +43,33 @@ function ResultCard() {
       <div className="stats">
         <div>
           <h3>{clicks}</h3>
-
           <p>Clicks</p>
         </div>
 
         <div>
           <h3>{created}</h3>
-
           <p>Created</p>
         </div>
 
         <div>
-          <h3>{expires}</h3>
-
+          <h3>—</h3>
           <p>Expires</p>
         </div>
       </div>
 
       <div className="actionButtons">
-        <button className="visitBtn">🌍 Visit URL</button>
+        <button className="visitBtn" onClick={visitUrl}>
+          🌍 Visit URL
+        </button>
 
-        <button className="analyticsBtn">📊 Analytics</button>
+        <button
+          className="analyticsBtn"
+          onClick={() => {
+            console.log("Analytics requested for:", shortUrl);
+          }}
+        >
+          📊 Analytics
+        </button>
       </div>
     </div>
   );
