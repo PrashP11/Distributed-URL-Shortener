@@ -12,6 +12,7 @@ import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -26,14 +27,16 @@ public class UrlController {
 	
 	private static final Logger logger = LoggerFactory.getLogger(UrlService.class);
 
+	@Value("${app.base-url}")
+    private String baseUrl;
+	
     @PostMapping("/api/v1/urls")
     public CreateUrlResponse createShortUrl(@Valid @RequestBody CreateUrlRequest request) {
     	logger.info("Inside createShortUrl controller for request {}", request);
 
         String shortCode = urlService.createShortUrl(request);
 
-        return new CreateUrlResponse(
-                "http://localhost:8080/" + shortCode
+        return new CreateUrlResponse( baseUrl + "/" + shortCode
         );
     }
 
