@@ -38,51 +38,54 @@ public class UrlService {
     @Autowired
     private RedisCacheService cacheService;
 
-    public String createShortUrl(CreateUrlRequest request) {
-    	logger.info("Creating short URL for {}", request.getUrl());
+	public String createShortUrl(CreateUrlRequest request) {
+		logger.info("Creating short URL for {}", request.getUrl());
 
-        String shortCode;
-        Long sequenceId = null;
+		String shortCode;
+		Long sequenceId = null;
 
-        if (request.getCustomAlias() != null &&
-                !request.getCustomAlias().trim().isEmpty()) {
+		if (request.getCustomAlias() != null && !request.getCustomAlias().trim().isEmpty()) {
+			if (urlRepository.existsByShortCode(request.getCustomAlias())) {
+				throw new BadRequestException("Alias already exists");
+			}
 
-            if (urlRepository.existsByShortCode(request.getCustomAlias())) {
-                throw new BadRequestException("Alias already exists");
-            }
+			shortCode = request.getCustomAlias();
 
-            shortCode = request.getCustomAlias();
+		} else {
+			sequenceId = sequenceGenerator.nextId();
+			shortCode = base62Encoder.encode(sequenceId);
 
-        } else {
+			while (urlRepository.existsByShortCode(shortCode)) {
+				sequenceId = sequenceGenerator.nextId();
+				shortCode = base62Encoder.encode(sequenceId);
+			}
+		}
 
-            sequenceId = sequenceGenerator.nextId();
-            shortCode = base62Encoder.encode(sequenceId);
+		String originalUrl = request.getUrl().trim();
 
-            while (urlRepository.existsByShortCode(shortCode)) {
-                sequenceId = sequenceGenerator.nextId();
-                shortCode = base62Encoder.encode(sequenceId);
-            }
-        }
-        
-        
+		if (!originalUrl.startsWith("http://") && !originalUrl.startsWith("https://")) {
+			originalUrl = "https://" + originalUrl;
+		}
 
-        Url url = new Url();
+		logger.info("Normalized original URL: {}", originalUrl);
 
-        url.setOriginalUrl(request.getUrl());
-        url.setShortCode(shortCode);
-        url.setClickCount(0L);
-        url.setCreatedAt(LocalDateTime.now());
+		Url url = new Url();
 
-        if (sequenceId != null) {
-            url.setSequenceId(sequenceId);
-        }
+		url.setOriginalUrl(originalUrl);
+		url.setShortCode(shortCode);
+		url.setClickCount(0L);
+		url.setCreatedAt(LocalDateTime.now());
 
-        urlRepository.save(url);
-        
-        logger.info("Short URL created successfully. Short Code: {}", shortCode);
+		if (sequenceId != null) {
+			url.setSequenceId(sequenceId);
+		}
 
-        return shortCode;
-    }
+		urlRepository.save(url);
+
+		logger.info("Short URL created successfully. Short Code: {}, Original URL: {}", shortCode, originalUrl);
+
+		return shortCode;
+	}
 
     @Transactional
     public Url getOriginalUrl(String shortCode) {
