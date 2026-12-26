@@ -4,24 +4,29 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "click_history")
+@Table(name = "click_history",
+       indexes = @Index(name = "idx_click_url_time", columnList = "url_id, clicked_at"))
 public class ClickHistory {
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-	private String ipAddress;
+    @Column(name = "ip_address", length = 45)      // fits IPv6
+    private String ipAddress;
 
-	private String userAgent;
+    @Column(name = "user_agent", length = 512)
+    private String userAgent;
 
-	private String referer;
+    @Column(name = "referer", length = 2048)
+    private String referer;
 
-	private LocalDateTime clickedAt;
+    @Column(name = "clicked_at", nullable = false)
+    private LocalDateTime clickedAt;
 
-	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "url_id")
-	private Url url;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "url_id", nullable = false)
+    private Url url;
 
 	public ClickHistory() {
 	}
