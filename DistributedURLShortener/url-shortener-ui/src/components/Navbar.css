@@ -77,3 +77,9 @@
 
   box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
 }
+.navLinks a { color: #e2e8f0; text-decoration: none; transition: color .2s ease; }
+.navLinks a:hover { color: #7dd3fc; }
+.navLinks li { color: #e2e8f0; }
+.mobileLogin { display: none; }
+.menuToggle { display: none; }
+.nav-user .loginBtn { padding: 10px 17px; }
